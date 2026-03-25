@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="advancedSpaApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 5 - AngularJS Services Events Validation Helpers</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="MainController as vm">
+  <main class="container">
+    <h1>Experiment 5: AngularJS SPA with Services, Events, Validation, Helpers</h1>
+
+    <form name="bookForm" novalidate ng-submit="vm.addBook(bookForm)">
+      <div class="form-group">
+        <label for="bookInput">Book Title</label>
+        <input
+          id="bookInput"
+          name="bookInput"
+          type="text"
+          ng-model="vm.newBook"
+          ng-minlength="3"
+          required
+          placeholder="Enter book title..."
+        />
+        <small ng-show="bookForm.bookInput.$touched && bookForm.bookInput.$invalid">
+          Book title is required and must be at least 3 characters.
+        </small>
+      </div>
+      <button type="submit" ng-disabled="bookForm.$invalid">Add Book</button>
+    </form>
+
+    <p><strong>Total Books:</strong> {{ vm.bookCount() }}</p>
+
+    <ul>
+      <li ng-repeat="item in vm.books track by $index">
+        {{ item.title }}
+        <button type="button" ng-click="vm.removeBook($index)">Remove</button>
+      </li>
+    </ul>
+
+    <p aria-live="polite">{{ vm.message }}</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
